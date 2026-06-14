@@ -183,12 +183,15 @@ st.markdown('<div class="dash-sub">W A T C H  O U R  G R O W T H</div>', unsafe_
 # チャンネル開設からの日数
 channel_start = datetime.strptime(ch['published_at'], '%Y-%m')
 days_since = (datetime.today() - channel_start).days
+years = days_since // 365
+remaining_days = days_since % 365
 st.markdown(f"""
 <div style="text-align:center;margin-bottom:16px;">
   <span style="background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);
                border-radius:20px;padding:5px 20px;font-size:0.8rem;color:rgba(0,229,255,0.7);
                letter-spacing:2px;">
     📅 チャンネル開設から <b style="color:#00e5ff;font-size:1.0rem;">{days_since}</b> 日目
+    <span style="color:rgba(0,229,255,0.5);font-size:0.85rem;">（{years}年 {remaining_days}日）</span>
   </span>
 </div>
 """, unsafe_allow_html=True)
