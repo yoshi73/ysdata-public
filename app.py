@@ -180,18 +180,49 @@ min_per_person   = round(total_watch_min / max(ch['subscribers'], 1), 1)
 st.markdown('<div class="dash-title">🎬  Y\'s Data  Channel</div>', unsafe_allow_html=True)
 st.markdown('<div class="dash-sub">W A T C H  O U R  G R O W T H</div>', unsafe_allow_html=True)
 
-# ============================================================
-# 上段：3つのビッグKPI
-# ============================================================
-k1, k2, k3 = st.columns(3)
+# チャンネル開設からの日数
+channel_start = datetime.strptime(ch['published_at'], '%Y-%m')
+days_since = (datetime.today() - channel_start).days
+st.markdown(f"""
+<div style="text-align:center;margin-bottom:16px;">
+  <span style="background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);
+               border-radius:20px;padding:5px 20px;font-size:0.8rem;color:rgba(0,229,255,0.7);
+               letter-spacing:2px;">
+    📅 チャンネル開設から <b style="color:#00e5ff;font-size:1.0rem;">{days_since}</b> 日目
+  </span>
+</div>
+""", unsafe_allow_html=True)
 
-with k1:
-    st.markdown(f"""<div class="big-kpi" style="border-color:rgba(0,229,255,0.5);box-shadow:0 0 24px rgba(0,229,255,0.12);">
-        <div class="big-kpi-icon">👥</div>
-        <div class="big-kpi-val" style="color:#00e5ff;text-shadow:0 0 20px rgba(0,229,255,0.8);">{ch['subscribers']:,}<span class="big-kpi-unit" style="color:rgba(0,229,255,0.6);"> 人</span></div>
-        <div class="big-kpi-label">チャンネル登録者数</div>
-        <div class="big-kpi-badge" style="border-color:rgba(0,229,255,0.5);color:#00e5ff;background:rgba(0,229,255,0.12);">🎉 1万人突破！</div>
-    </div>""", unsafe_allow_html=True)
+# ============================================================
+# KPI：登録者（1行）→ 再生回数・視聴時間（2列）
+# ============================================================
+TARGET = 100000
+progress = min(ch['subscribers'] / TARGET * 100, 100)
+remaining = max(TARGET - ch['subscribers'], 0)
+
+# 登録者：1列フル幅
+st.markdown(f"""<div class="big-kpi" style="border-color:rgba(0,229,255,0.5);box-shadow:0 0 24px rgba(0,229,255,0.12);margin-bottom:12px;">
+    <div class="big-kpi-icon">👥</div>
+    <div class="big-kpi-val" style="color:#00e5ff;text-shadow:0 0 20px rgba(0,229,255,0.8);font-size:2.8rem;">{ch['subscribers']:,}<span class="big-kpi-unit" style="color:rgba(0,229,255,0.6);"> 人</span></div>
+    <div class="big-kpi-label">チャンネル登録者数</div>
+    <div class="big-kpi-badge" style="border-color:rgba(0,229,255,0.5);color:#00e5ff;background:rgba(0,229,255,0.12);">🎉 1万人突破！</div>
+    <div style="margin-top:14px;max-width:600px;margin-left:auto;margin-right:auto;">
+      <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:rgba(0,229,255,0.5);margin-bottom:5px;">
+        <span>🎯 次の目標：10万人で🥈銀の盾GET</span>
+        <span>{progress:.1f}%</span>
+      </div>
+      <div style="background:rgba(0,229,255,0.08);border-radius:10px;height:10px;overflow:hidden;">
+        <div style="width:{progress}%;background:linear-gradient(90deg,#00e5ff,#00ff9d);
+                    height:100%;border-radius:10px;box-shadow:0 0 10px rgba(0,229,255,0.6);"></div>
+      </div>
+      <div style="font-size:0.7rem;color:rgba(0,229,255,0.4);margin-top:5px;text-align:right;">
+        あと {remaining:,} 人
+      </div>
+    </div>
+</div>""", unsafe_allow_html=True)
+
+# 再生回数・視聴時間：2列
+k2, k3 = st.columns(2)
 
 with k2:
     st.markdown(f"""<div class="big-kpi" style="border-color:rgba(0,255,157,0.5);box-shadow:0 0 24px rgba(0,255,157,0.10);">
